@@ -28,6 +28,16 @@
 		BF100000000000000000021 /* YOLOv3Tiny.mlmodel in Resources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000021 /* YOLOv3Tiny.mlmodel */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		FF100000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA000000000000000000002;
+			remoteInfo = ThingIdentifier;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		AA100000000000000000001 /* ThingIdentifierApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThingIdentifierApp.swift; sourceTree = "<group>"; };
 		AA100000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -170,7 +180,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		AA000000000000000000020 /* Main */ = {
+		AA000000000000000000020 = {
 			isa = PBXGroup;
 			children = (
 				AA000000000000000000019 /* Products */,
@@ -316,16 +326,6 @@
 		};
 /* End PBXTargetDependency section */
 
-/* Begin PBXContainerItemProxy section */
-		FF100000000000000000002 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = AA000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AA000000000000000000002;
-			remoteInfo = ThingIdentifier;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin XCBuildConfiguration section */
 		DD100000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -453,6 +453,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = JEJ8GDNHLM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ThingIdentifier/Info.plist;
@@ -478,6 +479,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = JEJ8GDNHLM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ThingIdentifier/Info.plist;
@@ -562,7 +564,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = AA000000000000000000001 /* Project object */;
 }
