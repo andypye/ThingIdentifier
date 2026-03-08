@@ -1,10 +1,13 @@
 import SwiftUI
+import UIKit
 
 struct LiveDetectionView: View {
     @StateObject private var viewModel = ObjectDetectionViewModel()
 
     var body: some View {
         ZStack {
+            Color.black.ignoresSafeArea()
+
             if viewModel.cameraManager.permissionGranted {
                 GeometryReader { geo in
                     ZStack {
@@ -17,6 +20,20 @@ struct LiveDetectionView: View {
                         )
                     }
                 }
+                .ignoresSafeArea()
+
+                // Detection count badge
+                VStack {
+                    HStack {
+                        Spacer()
+                        if !viewModel.detections.isEmpty {
+                            detectionBadge
+                        }
+                    }
+                    .padding(.top, 60)
+                    .padding(.trailing, 16)
+                    Spacer()
+                }
             } else {
                 permissionView
             }
@@ -27,10 +44,10 @@ struct LiveDetectionView: View {
                     Text(error)
                         .font(.subheadline)
                         .foregroundStyle(.white)
-                        .padding()
-                        .background(Color.red.opacity(0.8))
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                        .padding()
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(Color.red.opacity(0.85), in: Capsule())
+                        .padding(.bottom, 120)
                 }
             }
         }
@@ -42,19 +59,32 @@ struct LiveDetectionView: View {
         }
     }
 
+    private var detectionBadge: some View {
+        HStack(spacing: 5) {
+            Circle()
+                .fill(.green)
+                .frame(width: 7, height: 7)
+            Text("\(viewModel.detections.count) object\(viewModel.detections.count == 1 ? "" : "s")")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.white)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(.black.opacity(0.5), in: Capsule())
+    }
+
     private var permissionView: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 20) {
             Image(systemName: "camera.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(.secondary)
+                .font(.system(size: 60, weight: .ultraLight))
+                .foregroundStyle(.white.opacity(0.3))
             Text("Camera Access Required")
-                .font(.title3)
-                .fontWeight(.semibold)
-            Text("Please enable camera access in Settings to use live detection.")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.white)
+            Text("Enable camera access in Settings\nto use live detection.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.5))
                 .multilineTextAlignment(.center)
-                .padding(.horizontal)
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) {
                     UIApplication.shared.open(url)
@@ -62,6 +92,7 @@ struct LiveDetectionView: View {
             }
             .buttonStyle(.borderedProminent)
         }
+        .padding(.bottom, 100)
     }
 }
 

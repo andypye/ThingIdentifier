@@ -6,25 +6,25 @@ struct PhotoModeView: View {
     @StateObject private var viewModel = ImageClassifierViewModel()
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 16) {
-                imagePreview
-                actionButtons
+        ZStack {
+            Color.black.ignoresSafeArea()
 
-                if viewModel.isClassifying {
-                    ProgressView("Classifying...")
-                        .padding()
-                }
-
-                if let error = viewModel.errorMessage {
-                    errorView(message: error)
-                }
-
-                if !viewModel.results.isEmpty {
-                    resultsView
-                }
+            // Full-screen image or empty state
+            if let image = viewModel.selectedImage {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                emptyState
             }
-            .padding()
+
+            // Bottom panel — always visible
+            VStack {
+                Spacer()
+                bottomPanel
+            }
+            .ignoresSafeArea(edges: .bottom)
         }
         .sheet(isPresented: $viewModel.showCamera) {
             CameraPickerView { image in
@@ -37,115 +37,151 @@ struct PhotoModeView: View {
         }
     }
 
-    private var imagePreview: some View {
-        Group {
-            if let image = viewModel.selectedImage {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .shadow(radius: 4)
-            } else {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(.systemGray6))
-                    .overlay {
-                        VStack(spacing: 8) {
-                            Image(systemName: "photo")
-                                .font(.largeTitle)
-                                .foregroundStyle(.secondary)
-                            Text("No image selected")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
+    // MARK: - Empty State
+
+    private var emptyState: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "camera.viewfinder")
+                .font(.system(size: 72, weight: .ultraLight))
+                .foregroundStyle(.white.opacity(0.3))
+            Text("Take or choose a photo\nto identify it")
+                .font(.title3)
+                .foregroundStyle(.white.opacity(0.4))
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.bottom, 200)
+    }
+
+    // MARK: - Bottom Panel
+
+    private var bottomPanel: some View {
+        VStack(spacing: 0) {
+            // Results or classifying indicator
+            if viewModel.isClassifying {
+                HStack(spacing: 10) {
+                    ProgressView()
+                        .tint(.white)
+                    Text("Identifying…")
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+                .padding(.vertical, 20)
+                .frame(maxWidth: .infinity)
+            } else if let error = viewModel.errorMessage {
+                HStack(spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.yellow)
+                    Text(error)
+                        .font(.subheadline)
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else if !viewModel.results.isEmpty {
+                resultsPanel
+            }
+
+            Divider().overlay(.white.opacity(0.15))
+
+            // Action buttons
+            HStack(spacing: 16) {
+                Button {
+                    viewModel.showCamera = true
+                } label: {
+                    VStack(spacing: 6) {
+                        Image(systemName: "camera.fill")
+                            .font(.system(size: 22))
+                        Text("Camera")
+                            .font(.caption.weight(.medium))
                     }
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .frame(minHeight: 220)
-    }
-
-    private var actionButtons: some View {
-        HStack(spacing: 12) {
-            Button {
-                viewModel.showCamera = true
-            } label: {
-                Label("Take Photo", systemImage: "camera")
+                    .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+                    .padding(.vertical, 14)
+                    .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+                }
 
-            PhotosPicker(selection: $viewModel.photoItem, matching: .images) {
-                Label("Choose Photo", systemImage: "photo.on.rectangle")
+                PhotosPicker(selection: $viewModel.photoItem, matching: .images) {
+                    VStack(spacing: 6) {
+                        Image(systemName: "photo.fill")
+                            .font(.system(size: 22))
+                        Text("Library")
+                            .font(.caption.weight(.medium))
+                    }
+                    .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+                }
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+            .padding(.bottom, 36)
         }
+        .background(.ultraThinMaterial.opacity(0.9))
+        .background(Color.black.opacity(0.6))
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .padding(.horizontal, 12)
+        .padding(.bottom, 8)
     }
 
-    private func errorView(message: String) -> some View {
-        HStack {
-            Image(systemName: "exclamationmark.triangle")
-            Text(message)
-                .font(.subheadline)
-        }
-        .foregroundStyle(.red)
-        .padding()
-        .background(Color.red.opacity(0.1))
-        .clipShape(RoundedRectangle(cornerRadius: 8))
-    }
+    // MARK: - Results
 
-    private var resultsView: some View {
+    private var resultsPanel: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Results")
-                .font(.headline)
-
-            ForEach(viewModel.results.indices, id: \.self) { index in
-                ResultRowView(result: viewModel.results[index], rank: index + 1)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-}
-
-struct ResultRowView: View {
-    let result: ClassificationResult
-    let rank: Int
-
-    var body: some View {
-        HStack {
-            Text("\(rank).")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .frame(width: 24, alignment: .leading)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(result.label.capitalized)
-                    .font(rank == 1 ? .headline : .subheadline)
-
+            // Top result — big
+            if let top = viewModel.results.first {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(top.label.capitalized)
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Spacer()
+                    Text(top.confidencePercentage)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(.green)
+                }
+                // Confidence bar
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 4)
-                            .fill(Color(.systemGray4))
+                            .fill(.white.opacity(0.15))
                         RoundedRectangle(cornerRadius: 4)
-                            .fill(rank == 1 ? Color.blue : Color.blue.opacity(0.5))
-                            .frame(width: geo.size.width * CGFloat(result.confidence))
+                            .fill(.green)
+                            .frame(width: geo.size.width * CGFloat(top.confidence))
                     }
                 }
-                .frame(height: 6)
+                .frame(height: 5)
             }
 
-            Text(result.confidencePercentage)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .frame(width: 52, alignment: .trailing)
+            // Runner-up results
+            if viewModel.results.count > 1 {
+                HStack(spacing: 8) {
+                    ForEach(viewModel.results.dropFirst()) { result in
+                        HStack(spacing: 4) {
+                            Text(result.label.capitalized)
+                                .lineLimit(1)
+                            Text(result.confidencePercentage)
+                                .foregroundStyle(.white.opacity(0.5))
+                        }
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.7))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.white.opacity(0.1), in: Capsule())
+                    }
+                }
+            }
         }
+        .padding(.horizontal, 20)
+        .padding(.top, 20)
+        .padding(.bottom, 16)
     }
 }
+
+// MARK: - Camera Picker
 
 struct CameraPickerView: UIViewControllerRepresentable {
     let onCapture: (UIImage) -> Void

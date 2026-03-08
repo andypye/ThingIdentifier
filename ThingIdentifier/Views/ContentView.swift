@@ -2,49 +2,52 @@ import SwiftUI
 
 enum AppMode: String, CaseIterable {
     case photo = "Photo"
-    case live = "Live Detection"
+    case live = "Live"
 }
 
 struct ContentView: View {
     @State private var selectedMode: AppMode = .photo
 
     var body: some View {
-        VStack(spacing: 0) {
-            headerView
+        ZStack(alignment: .top) {
+            Color.black.ignoresSafeArea()
 
-            Picker("Mode", selection: $selectedMode) {
-                ForEach(AppMode.allCases, id: \.self) { mode in
-                    Text(mode.rawValue).tag(mode)
-                }
+            switch selectedMode {
+            case .photo:
+                PhotoModeView()
+            case .live:
+                LiveDetectionView()
             }
-            .pickerStyle(.segmented)
-            .padding(.horizontal)
-            .padding(.vertical, 8)
 
-            Group {
-                switch selectedMode {
-                case .photo:
-                    PhotoModeView()
-                case .live:
-                    LiveDetectionView()
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            modeSwitcher
         }
+        .ignoresSafeArea()
     }
 
-    private var headerView: some View {
-        HStack {
-            Image(systemName: "camera.viewfinder")
-                .font(.title2)
-                .foregroundStyle(.blue)
-            Text("ThingIdentifier")
-                .font(.title2)
-                .fontWeight(.semibold)
+    private var modeSwitcher: some View {
+        HStack(spacing: 0) {
+            ForEach(AppMode.allCases, id: \.self) { mode in
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        selectedMode = mode
+                    }
+                } label: {
+                    Text(mode.rawValue)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(selectedMode == mode ? .black : .white)
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 20)
+                        .background {
+                            if selectedMode == mode {
+                                Capsule().fill(.white)
+                            }
+                        }
+                }
+            }
         }
-        .padding()
-        .frame(maxWidth: .infinity)
-        .background(.ultraThinMaterial)
+        .padding(4)
+        .background(Capsule().fill(.black.opacity(0.45)))
+        .padding(.top, 60)
     }
 }
 
