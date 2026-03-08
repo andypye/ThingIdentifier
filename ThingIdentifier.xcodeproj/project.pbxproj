@@ -24,6 +24,8 @@
 		BF100000000000000000015 /* UIImage+CIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000015 /* UIImage+CIImage.swift */; };
 		BF100000000000000000016 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000016 /* Assets.xcassets */; };
 		BF100000000000000000018 /* ImageClassifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000018 /* ImageClassifierTests.swift */; };
+		BF100000000000000000020 /* MobileNetV2.mlmodel in Resources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000020 /* MobileNetV2.mlmodel */; };
+		BF100000000000000000021 /* YOLOv3Tiny.mlmodel in Resources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000021 /* YOLOv3Tiny.mlmodel */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +47,8 @@
 		AA100000000000000000016 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA100000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA100000000000000000018 /* ImageClassifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageClassifierTests.swift; sourceTree = "<group>"; };
+		AA100000000000000000020 /* MobileNetV2.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = MobileNetV2.mlmodel; sourceTree = "<group>"; };
+		AA100000000000000000021 /* YOLOv3Tiny.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = YOLOv3Tiny.mlmodel; sourceTree = "<group>"; };
 		EE100000000000000000001 /* ThingIdentifier.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ThingIdentifier.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EE100000000000000000002 /* ThingIdentifierTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ThingIdentifierTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -143,6 +147,8 @@
 		AA000000000000000000017 /* MLModels */ = {
 			isa = PBXGroup;
 			children = (
+				AA100000000000000000020 /* MobileNetV2.mlmodel */,
+				AA100000000000000000021 /* YOLOv3Tiny.mlmodel */,
 			);
 			path = MLModels;
 			sourceTree = "<group>";
@@ -255,6 +261,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				BF100000000000000000016 /* Assets.xcassets in Resources */,
+				BF100000000000000000020 /* MobileNetV2.mlmodel in Resources */,
+				BF100000000000000000021 /* YOLOv3Tiny.mlmodel in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
