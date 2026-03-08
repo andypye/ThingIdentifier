@@ -1,0 +1,11 @@
+{
+  "fallbackBuildSettings": {
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+    "swiftFlags": [
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+      "-target",
+      "arm64-apple-ios17.0-simulator"
+    ]
+  }
+}

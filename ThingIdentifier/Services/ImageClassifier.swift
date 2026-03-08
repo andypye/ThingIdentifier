@@ -5,11 +5,10 @@ import UIKit
 actor ImageClassifier {
     private var model: VNCoreMLModel?
 
-    init() {
-        loadModel()
-    }
+    init() {}
 
-    private func loadModel() {
+    private func loadModelIfNeeded() {
+        guard model == nil else { return }
         guard let modelURL = Bundle.main.url(forResource: "MobileNetV2", withExtension: "mlmodelc") ??
               Bundle.main.url(forResource: "MobileNetV2", withExtension: "mlmodel") else {
             print("ImageClassifier: MobileNetV2 model not found in bundle")
@@ -24,6 +23,7 @@ actor ImageClassifier {
     }
 
     func classify(image: UIImage) async throws -> [ClassificationResult] {
+        loadModelIfNeeded()
         guard let model else {
             throw ClassifierError.modelNotLoaded
         }

@@ -1,14 +1,13 @@
 import AVFoundation
 import CoreVideo
-import UIKit
 
 @MainActor
 final class CameraManager: NSObject, ObservableObject {
     @Published var permissionGranted = false
     @Published var error: String?
 
-    let session = AVCaptureSession()
-    private let videoOutput = AVCaptureVideoDataOutput()
+    nonisolated(unsafe) let session = AVCaptureSession()
+    nonisolated(unsafe) private let videoOutput = AVCaptureVideoDataOutput()
     private let sessionQueue = DispatchQueue(label: "com.thingidentifier.camera")
 
     var onFrameCaptured: ((CVPixelBuffer) -> Void)?

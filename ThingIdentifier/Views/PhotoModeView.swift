@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import UIKit
 
 struct PhotoModeView: View {
     @StateObject private var viewModel = ImageClassifierViewModel()
@@ -100,8 +101,8 @@ struct PhotoModeView: View {
             Text("Results")
                 .font(.headline)
 
-            ForEach(Array(viewModel.results.enumerated()), id: \.element.id) { index, result in
-                ResultRowView(result: result, rank: index + 1)
+            ForEach(viewModel.results.indices, id: \.self) { index in
+                ResultRowView(result: viewModel.results[index], rank: index + 1)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

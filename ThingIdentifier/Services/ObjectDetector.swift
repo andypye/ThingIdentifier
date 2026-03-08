@@ -5,11 +5,10 @@ import CoreVideo
 actor ObjectDetector {
     private var model: VNCoreMLModel?
 
-    init() {
-        loadModel()
-    }
+    init() {}
 
-    private func loadModel() {
+    private func loadModelIfNeeded() {
+        guard model == nil else { return }
         guard let modelURL = Bundle.main.url(forResource: "YOLOv3Tiny", withExtension: "mlmodelc") ??
               Bundle.main.url(forResource: "YOLOv3Tiny", withExtension: "mlmodel") else {
             print("ObjectDetector: YOLOv3Tiny model not found in bundle")
@@ -24,6 +23,7 @@ actor ObjectDetector {
     }
 
     func detect(pixelBuffer: CVPixelBuffer) async throws -> [DetectionResult] {
+        loadModelIfNeeded()
         guard let model else {
             throw DetectorError.modelNotLoaded
         }

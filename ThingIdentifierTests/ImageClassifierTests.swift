@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import ThingIdentifier
 
 final class ImageClassifierTests: XCTestCase {
