@@ -27,5 +27,10 @@ struct CameraPreviewView: UIViewRepresentable {
                 previewLayer.videoGravity = .resizeAspectFill
             }
         }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            previewLayer.frame = bounds
+        }
     }
 }

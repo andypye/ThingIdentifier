@@ -10,6 +10,11 @@ final class ObjectDetectionViewModel: ObservableObject {
     private let detector = ObjectDetector()
     private var isProcessingFrame = false
 
+    /// Timestamp of the last frame that contained detections.
+    /// Boxes stay visible for `detectionHoldDuration` seconds after the last hit.
+    private var lastDetectionTime: Date = .distantPast
+    private let detectionHoldDuration: TimeInterval = 0.8
+
     func startDetection() async {
         await cameraManager.requestPermission()
 
@@ -33,7 +38,14 @@ final class ObjectDetectionViewModel: ObservableObject {
         defer { isProcessingFrame = false }
 
         do {
-            detections = try await detector.detect(pixelBuffer: pixelBuffer)
+            let results = try await detector.detect(pixelBuffer: pixelBuffer)
+            if !results.isEmpty {
+                detections = results
+                lastDetectionTime = Date()
+            } else if Date().timeIntervalSince(lastDetectionTime) > detectionHoldDuration {
+                detections = []
+            }
+            // else: keep showing previous detections while within hold window
         } catch {
             errorMessage = error.localizedDescription
         }
